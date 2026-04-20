@@ -1,0 +1,60 @@
+<!-- ADM 技术页面 -->
+<navigation-bar title="ADM 技术方法" back="{{false}}" color="white" background="#0052D9"></navigation-bar>
+
+<scroll-view scroll-y class="page-container">
+  <view class="header-section">
+    <view class="header-title">架构技术库</view>
+    <view class="header-subtitle">ADM 各阶段专用技术 / 方法 / 工具</view>
+  </view>
+
+  <!-- 技术分类 -->
+  <view class="tech-categories">
+    <view wx:for="{{categories}}" wx:key="id" class="category-card">
+      <view class="category-header" bindtap="toggleCategory" data-id="{{item.id}}">
+        <view class="category-info">
+          <view class="category-name">{{item.name}}</view>
+          <view class="category-desc">{{item.description}}</view>
+        </view>
+        <view class="category-arrow {{currentCategory === item.id ? 'expanded' : ''}}">
+          <view class="arrow-icon">▼</view>
+        </view>
+      </view>
+
+      <view wx:if="{{currentCategory === item.id}}" class="category-content">
+        <view wx:for="{{item.items}}" wx:for-item="tech" wx:key="id" 
+              class="tech-item" bindtap="onItemTap" data-category="tech" data-id="{{tech.id}}" data-name="{{tech.name}}">
+          <view class="tech-header">
+            <view class="tech-name">{{tech.name}}</view>
+            <view class="tech-phase">{{tech.applicable}}</view>
+          </view>
+          <view class="tech-definition">{{tech.definition}}</view>
+          <view class="tech-keywords">
+            <text wx:for="{{tech.keywords}}" wx:for-item="kw" wx:key="*this" class="keyword-tag">{{kw}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-tip">点击词条查看详情并记录</view>
+</scroll-view>
+
+<!-- 自定义TabBar -->
+<view class="tab-bar">
+  <view class="tab-item" bindtap="switchTab" data-index="0">
+    <view class="tab-icon">📋</view>
+    <text>输入输出</text>
+  </view>
+  <view class="tab-item active" bindtap="switchTab" data-index="1">
+    <view class="tab-icon">⚙️</view>
+    <text>ADM技术</text>
+  </view>
+  <view class="tab-item" bindtap="switchTab" data-index="2">
+    <view class="tab-icon">📝</view>
+    <text>考试速记</text>
+  </view>
+  <view class="tab-item" bindtap="switchTab" data-index="3">
+    <view class="tab-icon">👤</view>
+    <text>我</text>
+  </view>
+</view>

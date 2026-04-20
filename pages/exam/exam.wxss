@@ -1,0 +1,258 @@
+/* 考试速记页面样式 */
+.page-container {
+  height: 100vh;
+  background: #f5f5f5;
+  padding-bottom: 120rpx;
+}
+
+.header-section {
+  background: linear-gradient(135deg, #0052D9 0%, #4364E7 100%);
+  padding: 32rpx 32rpx 48rpx;
+  color: #fff;
+}
+
+.header-title {
+  font-size: 40rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.header-subtitle {
+  font-size: 26rpx;
+  opacity: 0.85;
+}
+
+.module-tabs {
+  display: flex;
+  background: #fff;
+  padding: 16rpx;
+  gap: 12rpx;
+  overflow-x: auto;
+}
+
+.module-tab {
+  flex-shrink: 0;
+  padding: 12rpx 24rpx;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  color: #666;
+  background: #f5f5f5;
+  white-space: nowrap;
+}
+
+.module-tab.active {
+  background: #0052D9;
+  color: #fff;
+}
+
+.module-content {
+  padding: 24rpx;
+}
+
+.keyword-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.keyword-item {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.keyword-header {
+  margin-bottom: 12rpx;
+}
+
+.keyword-word {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #0052D9;
+}
+
+.keyword-definition {
+  font-size: 26rpx;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.keyword-highlight {
+  font-size: 24rpx;
+  color: #666;
+  background: #F0F5FF;
+  padding: 12rpx 16rpx;
+  border-radius: 8rpx;
+  border-left: 4rpx solid #0052D9;
+}
+
+.mnemonic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.mnemonic-item {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.mnemonic-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 12rpx;
+}
+
+.mnemonic-content {
+  font-size: 30rpx;
+  color: #0052D9;
+  font-weight: 500;
+  margin-bottom: 12rpx;
+  line-height: 1.5;
+}
+
+.mnemonic-explanation {
+  font-size: 24rpx;
+  color: #666;
+  background: #FAFAFA;
+  padding: 12rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+.comparison-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.comparison-item {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.comparison-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 16rpx;
+}
+
+.comparison-points {
+  margin-bottom: 16rpx;
+}
+
+.comparison-point {
+  font-size: 26rpx;
+  color: #333;
+  line-height: 1.8;
+  display: flex;
+}
+
+.point-bullet {
+  color: #0052D9;
+  margin-right: 12rpx;
+}
+
+.comparison-tip {
+  font-size: 24rpx;
+  color: #52C41A;
+  background: #F6FFED;
+  padding: 12rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+/* 输入输出对照表 */
+.io-summary-table {
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.table-header {
+  display: flex;
+  background: #0052D9;
+  color: #fff;
+  padding: 16rpx 12rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.th-phase {
+  width: 120rpx;
+}
+
+.th-input, .th-output {
+  flex: 1;
+}
+
+.table-row {
+  display: flex;
+  padding: 16rpx 12rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  font-size: 22rpx;
+  line-height: 1.6;
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.td-phase {
+  width: 120rpx;
+  color: #0052D9;
+  font-weight: 500;
+}
+
+.td-input, .td-output {
+  flex: 1;
+  color: #333;
+}
+
+.bottom-tip {
+  text-align: center;
+  padding: 32rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* TabBar */
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100rpx;
+  background: #fff;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.06);
+  z-index: 100;
+}
+
+.tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8rpx 0;
+  color: #666;
+  font-size: 22rpx;
+}
+
+.tab-item.active {
+  color: #0052D9;
+}
+
+.tab-icon {
+  font-size: 40rpx;
+  margin-bottom: 4rpx;
+}

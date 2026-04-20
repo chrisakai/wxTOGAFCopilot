@@ -1,0 +1,189 @@
+/* ADM 技术页面样式 */
+.page-container {
+  height: 100vh;
+  background: #f5f5f5;
+  padding-bottom: 120rpx;
+}
+
+.header-section {
+  background: linear-gradient(135deg, #0052D9 0%, #4364E7 100%);
+  padding: 32rpx 32rpx 48rpx;
+  color: #fff;
+}
+
+.header-title {
+  font-size: 40rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.header-subtitle {
+  font-size: 26rpx;
+  opacity: 0.85;
+}
+
+.tech-categories {
+  padding: 24rpx;
+}
+
+.category-card {
+  background: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.category-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  background: #fff;
+}
+
+.category-info {
+  flex: 1;
+}
+
+.category-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 4rpx;
+}
+
+.category-desc {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.category-arrow {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s;
+}
+
+.category-arrow.expanded {
+  transform: rotate(180deg);
+}
+
+.arrow-icon {
+  font-size: 20rpx;
+  color: #999;
+}
+
+.category-content {
+  border-top: 1rpx solid #f0f0f0;
+  padding: 8rpx 0;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tech-item {
+  margin: 16rpx 24rpx;
+  padding: 24rpx;
+  background: #FAFAFA;
+  border-radius: 12rpx;
+}
+
+.tech-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12rpx;
+}
+
+.tech-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+  flex: 1;
+}
+
+.tech-phase {
+  font-size: 22rpx;
+  color: #0052D9;
+  background: #E6F7FF;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  margin-left: 12rpx;
+  white-space: nowrap;
+}
+
+.tech-definition {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 16rpx;
+}
+
+.tech-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.keyword-tag {
+  font-size: 22rpx;
+  color: #666;
+  background: #fff;
+  border: 1rpx solid #e8e8e8;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.bottom-tip {
+  text-align: center;
+  padding: 32rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* TabBar */
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100rpx;
+  background: #fff;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.06);
+  z-index: 100;
+}
+
+.tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8rpx 0;
+  color: #666;
+  font-size: 22rpx;
+}
+
+.tab-item.active {
+  color: #0052D9;
+}
+
+.tab-icon {
+  font-size: 40rpx;
+  margin-bottom: 4rpx;
+}

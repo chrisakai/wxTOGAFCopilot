@@ -1,0 +1,74 @@
+<!-- 启动页 -->
+<navigation-bar title="TOGAF 实用助手" back="{{false}}" color="white" background="#0052D9"></navigation-bar>
+
+<scroll-view scroll-y class="page-container">
+  <view class="splash-section">
+    <view class="logo">📚</view>
+    <view class="title">TOGAF 实用小助手</view>
+    <view class="subtitle">企业架构师考试 / 工作速查</view>
+  </view>
+
+  <view class="features-section">
+    <view class="feature-item">
+      <view class="feature-icon">📋</view>
+      <view class="feature-info">
+        <view class="feature-title">ADM 输入输出</view>
+        <view class="feature-desc">全9阶段标准化文档</view>
+      </view>
+    </view>
+    <view class="feature-item">
+      <view class="feature-icon">⚙️</view>
+      <view class="feature-info">
+        <view class="feature-title">ADM 技术方法</view>
+        <view class="feature-desc">技术与工具指南</view>
+      </view>
+    </view>
+    <view class="feature-item">
+      <view class="feature-icon">📝</view>
+      <view class="feature-info">
+        <view class="feature-title">考试速记</view>
+        <view class="feature-desc">高频考点与口诀</view>
+      </view>
+    </view>
+    <view class="feature-item">
+      <view class="feature-icon">📊</view>
+      <view class="feature-info">
+        <view class="feature-title">学习统计</view>
+        <view class="feature-desc">本地记录查看次数</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="start-btn" bindtap="startLearn">
+    开始学习
+  </view>
+
+  <view class="tips-section">
+    <view class="tips-title">💡 使用说明</view>
+    <view class="tips-list">
+      <text>• 点击底部导航切换功能模块</text>
+      <text>• 点击词条展开详情并自动记录</text>
+      <text>• 所有数据仅本地存储，保护隐私</text>
+    </view>
+  </view>
+</scroll-view>
+
+<!-- 自定义TabBar -->
+<view class="tab-bar">
+  <view class="tab-item active" bindtap="switchTab" data-index="0">
+    <view class="tab-icon">📋</view>
+    <text>输入输出</text>
+  </view>
+  <view class="tab-item" bindtap="switchTab" data-index="1">
+    <view class="tab-icon">⚙️</view>
+    <text>ADM技术</text>
+  </view>
+  <view class="tab-item" bindtap="switchTab" data-index="2">
+    <view class="tab-icon">📝</view>
+    <text>考试速记</text>
+  </view>
+  <view class="tab-item" bindtap="switchTab" data-index="3">
+    <view class="tab-icon">👤</view>
+    <text>我</text>
+  </view>
+</view>

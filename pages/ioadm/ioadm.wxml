@@ -1,0 +1,80 @@
+<!-- ADM 输入输出页面 -->
+<navigation-bar title="ADM 输入输出" back="{{false}}" color="white" background="#0052D9"></navigation-bar>
+
+<scroll-view scroll-y class="page-container">
+  <view class="header-section">
+    <view class="header-title">TOGAF ADM 各阶段</view>
+    <view class="header-subtitle">标准化输入 / 输出文档</view>
+  </view>
+
+  <!-- 阶段折叠面板 -->
+  <view class="phase-list">
+    <view wx:for="{{phases}}" wx:key="id" class="phase-item">
+      <view class="phase-header" bindtap="togglePhase" data-id="{{item.id}}">
+        <view class="phase-info">
+          <view class="phase-name">{{item.name}}</view>
+          <view class="phase-alias">{{item.alias}}</view>
+        </view>
+        <view class="phase-arrow {{currentPhase === item.id ? 'expanded' : ''}}">
+          <view class="arrow-icon">▼</view>
+        </view>
+      </view>
+
+      <view wx:if="{{currentPhase === item.id}}" class="phase-content">
+        <!-- 输入项 -->
+        <view class="io-section">
+          <view class="io-title">
+            <view class="io-badge input-badge">输入</view>
+            <text>Inputs</text>
+          </view>
+          <view class="io-list">
+            <view wx:for="{{item.inputs}}" wx:for-item="input" wx:key="id" 
+                  class="io-item" bindtap="onItemTap" data-category="ioadm" data-id="{{input.id}}" data-name="{{input.name}}">
+              <view class="io-item-name">{{input.name}}</view>
+              <view class="io-item-desc">{{input.desc}}</view>
+              <view class="io-item-arrow">›</view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 输出项 -->
+        <view class="io-section">
+          <view class="io-title">
+            <view class="io-badge output-badge">输出</view>
+            <text>Outputs</text>
+          </view>
+          <view class="io-list">
+            <view wx:for="{{item.outputs}}" wx:for-item="output" wx:key="id" 
+                  class="io-item" bindtap="onItemTap" data-category="ioadm" data-id="{{output.id}}" data-name="{{output.name}}">
+              <view class="io-item-name">{{output.name}}</view>
+              <view class="io-item-desc">{{output.desc}}</view>
+              <view class="io-item-arrow">›</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-tip">点击词条查看详情并记录</view>
+</scroll-view>
+
+<!-- 自定义TabBar -->
+<view class="tab-bar">
+  <view class="tab-item active" bindtap="switchTab" data-index="0">
+    <view class="tab-icon">📋</view>
+    <text>输入输出</text>
+  </view>
+  <view class="tab-item" bindtap="switchTab" data-index="1">
+    <view class="tab-icon">⚙️</view>
+    <text>ADM技术</text>
+  </view>
+  <view class="tab-item" bindtap="switchTab" data-index="2">
+    <view class="tab-icon">📝</view>
+    <text>考试速记</text>
+  </view>
+  <view class="tab-item" bindtap="switchTab" data-index="3">
+    <view class="tab-icon">👤</view>
+    <text>我</text>
+  </view>
+</view>

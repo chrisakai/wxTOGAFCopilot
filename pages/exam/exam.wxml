@@ -1,0 +1,99 @@
+<!-- 考试速记页面 -->
+<navigation-bar title="考试速记" back="{{false}}" color="white" background="#0052D9"></navigation-bar>
+
+<scroll-view scroll-y class="page-container">
+  <view class="header-section">
+    <view class="header-title">TOGAF 考试速记</view>
+    <view class="header-subtitle">高频考点 / 速记口诀 / 易混点对照</view>
+  </view>
+
+  <!-- 切换模块 -->
+  <view class="module-tabs">
+    <view wx:for="{{modules}}" wx:key="id" 
+          class="module-tab {{currentModule === item.id ? 'active' : ''}}"
+          bindtap="switchModule" data-id="{{item.id}}">
+      {{item.name}}
+    </view>
+  </view>
+
+  <!-- 高频关键词 -->
+  <view wx:if="{{currentModule === 'keywords'}}" class="module-content">
+    <view class="keyword-list">
+      <view wx:for="{{examData.keywords}}" wx:key="id" 
+            class="keyword-item" bindtap="onItemTap" data-category="exam" data-id="{{item.id}}" data-name="{{item.word}}">
+        <view class="keyword-header">
+          <view class="keyword-word">{{item.word}}</view>
+        </view>
+        <view class="keyword-definition">{{item.definition}}</view>
+        <view class="keyword-highlight">{{item.highlight}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 速记口诀 -->
+  <view wx:if="{{currentModule === 'mnemonics'}}" class="module-content">
+    <view class="mnemonic-list">
+      <view wx:for="{{examData.mnemonics}}" wx:key="id" 
+            class="mnemonic-item" bindtap="onItemTap" data-category="exam" data-id="{{item.id}}" data-name="{{item.title}}">
+        <view class="mnemonic-title">{{item.title}}</view>
+        <view class="mnemonic-content">{{item.content}}</view>
+        <view class="mnemonic-explanation">{{item.explanation}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 易混点对照 -->
+  <view wx:if="{{currentModule === 'comparisons'}}" class="module-content">
+    <view class="comparison-list">
+      <view wx:for="{{examData.comparisons}}" wx:key="id" 
+            class="comparison-item" bindtap="onItemTap" data-category="exam" data-id="{{item.id}}" data-name="{{item.title}}">
+        <view class="comparison-title">{{item.title}}</view>
+        <view class="comparison-points">
+          <view wx:for="{{item.points}}" wx:for-item="point" wx:key="*this" class="comparison-point">
+            <text class="point-bullet">•</text>
+            <text>{{point}}</text>
+          </view>
+        </view>
+        <view class="comparison-tip">💡 {{item.examTip}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 输入输出对照表 -->
+  <view wx:if="{{currentModule === 'iosummary'}}" class="module-content">
+    <view class="io-summary-table">
+      <view class="table-header">
+        <text class="th-phase">阶段</text>
+        <text class="th-input">关键输入</text>
+        <text class="th-output">关键输出</text>
+      </view>
+      <view wx:for="{{examData.ioSummary}}" wx:key="phase" class="table-row">
+        <text class="td-phase">{{item.phase}}</text>
+        <text class="td-input">{{item.keyInputs}}</text>
+        <text class="td-output">{{item.keyOutputs}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-tip">点击词条查看详情并记录</view>
+</scroll-view>
+
+<!-- 自定义TabBar -->
+<view class="tab-bar">
+  <view class="tab-item" bindtap="switchTab" data-index="0">
+    <view class="tab-icon">📋</view>
+    <text>输入输出</text>
+  </view>
+  <view class="tab-item" bindtap="switchTab" data-index="1">
+    <view class="tab-icon">⚙️</view>
+    <text>ADM技术</text>
+  </view>
+  <view class="tab-item active" bindtap="switchTab" data-index="2">
+    <view class="tab-icon">📝</view>
+    <text>考试速记</text>
+  </view>
+  <view class="tab-item" bindtap="switchTab" data-index="3">
+    <view class="tab-icon">👤</view>
+    <text>我</text>
+  </view>
+</view>

@@ -1,0 +1,107 @@
+<!-- 我的页面 -->
+<navigation-bar title="个人中心" back="{{false}}" color="white" background="#0052D9"></navigation-bar>
+
+<scroll-view scroll-y class="page-container">
+  <view class="header-section">
+    <view class="avatar-section">
+      <view class="avatar">📚</view>
+      <view class="user-info">
+        <view class="user-name">TOGAF 学习者</view>
+        <view class="user-subtitle">企业架构师之路</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日统计卡片 -->
+  <view class="stats-section">
+    <view class="section-title">📅 今日查看</view>
+    <view class="today-card">
+      <view class="today-count">{{stats.todayCount}}</view>
+      <view class="today-label">次</view>
+    </view>
+  </view>
+
+  <!-- 分类统计 -->
+  <view class="stats-section">
+    <view class="section-title">📊 分类统计</view>
+    <view class="category-stats">
+      <view class="category-stat-item">
+        <view class="stat-icon ioadm-icon">📋</view>
+        <view class="stat-info">
+          <view class="stat-name">输入输出</view>
+          <view class="stat-value">{{stats.categoryStats.ioadm || 0}} 次</view>
+        </view>
+      </view>
+      <view class="category-stat-item">
+        <view class="stat-icon tech-icon">⚙️</view>
+        <view class="stat-info">
+          <view class="stat-name">ADM技术</view>
+          <view class="stat-value">{{stats.categoryStats.tech || 0}} 次</view>
+        </view>
+      </view>
+      <view class="category-stat-item">
+        <view class="stat-icon exam-icon">📝</view>
+        <view class="stat-info">
+          <view class="stat-name">考试速记</view>
+          <view class="stat-value">{{stats.categoryStats.exam || 0}} 次</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 热门词条 -->
+  <view class="stats-section">
+    <view class="section-title">🔥 热门词条 TOP 10</view>
+    <view class="hot-items">
+      <view wx:for="{{topItems}}" wx:key="id" class="hot-item">
+        <view class="hot-rank rank-{{item.rank <= 3 ? item.rank : ''}}">{{item.rank}}</view>
+        <view class="hot-info">
+          <view class="hot-name">{{item.name}}</view>
+          <view class="hot-category">{{item.category === 'ioadm' ? '输入输出' : item.category === 'tech' ? '技术' : '速记'}}</view>
+        </view>
+        <view class="hot-count">{{item.count}} 次</view>
+      </view>
+      <view wx:if="{{topItems.length === 0}}" class="empty-tip">
+        暂无查看记录，开始学习吧！
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="actions-section">
+    <view class="action-btn reset-btn" bindtap="resetStats">
+      <text>🗑️ 重置统计数据</text>
+    </view>
+  </view>
+
+  <!-- 关于 -->
+  <view class="about-section">
+    <view class="about-title">关于 TOGAF 实用助手</view>
+    <view class="about-desc">
+      纯本地 TOGAF 企业架构知识库，支持 ADM 全周期学习与考试速记。所有数据存储在本地，保护隐私。
+    </view>
+    <view class="about-version">Version 1.0.0</view>
+  </view>
+
+  <view class="bottom-safe"></view>
+</scroll-view>
+
+<!-- 自定义TabBar -->
+<view class="tab-bar">
+  <view class="tab-item" bindtap="switchTab" data-index="0">
+    <view class="tab-icon">📋</view>
+    <text>输入输出</text>
+  </view>
+  <view class="tab-item" bindtap="switchTab" data-index="1">
+    <view class="tab-icon">⚙️</view>
+    <text>ADM技术</text>
+  </view>
+  <view class="tab-item" bindtap="switchTab" data-index="2">
+    <view class="tab-icon">📝</view>
+    <text>考试速记</text>
+  </view>
+  <view class="tab-item active" bindtap="switchTab" data-index="3">
+    <view class="tab-icon">👤</view>
+    <text>我</text>
+  </view>
+</view>
